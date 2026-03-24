@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer Workout Plan</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    color: #ffffff;
+    margin: 0;
+    padding: 20px;
+    position: relative;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    position: relative;
+}
+
+h1 {
+    text-align: center;
+    color: #00ffd5;
+    font-size: 50px;
+}
+
+.section {
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #00ffd5;
+    font-size: 18px;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin: 5px 0;
+}
+
+/* Buttons bigger */
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #00ffd5;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+}
+
+/* Timer styling */
+.timer {
+    font-size: 100px; /* moderate size */
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+    color: #ffff00;
+}
+
+/* Top-right checklist button */
+.top-right {
+    position: center;
+    top: 20px;
+    right: 20px;
+}
+
+/* Timer input and buttons container */
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.timer-controls input {
+    width: 70px;
+    padding: 8px;
+    margin-right: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Checklist button at top-right -->
+<center><button class="top-right" onclick="location.href='tracker.html'">Go to Checklist</button>
+<br></center>
+
+<h1> Workout</h1>
+<!-- Timer Display -->
+<div class="timer" id="timer">00:00</div>
+
+<!-- Timer Controls -->
+<div class="timer-controls">
+    <input type="number" id="minutesInput" placeholder="Minutes" min="1">
+    <button onclick="startCustomTimer()">Start</button>
+    <button onclick="pauseTimer()">Pause</button>
+    <button onclick="resetTimer()">Reset</button>
+</div>
+
+<div class="section">
+<h2>Weekly Plan</h2>
+<ul>
+<li>Mon–Fri: Workout</li>
+<li>Saturday: Light Activity</li>
+<li>Sunday: Rest</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Morning (5–7 AM)</h2>
+<ul>
+<li>Push-ups: 8–12 × 2</li>
+<li>Sit-ups: 8–12 × 2</li>
+<li>Jog: 10–15 mins</li>
+<li>Rest: 1 min</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Afternoon (3–5 PM)</h2>
+<ul>
+<li>Jog (place): 5 mins</li>
+<li>Hops: 8–12 × 2</li>
+<li>Push-ups: 8–12 × 2</li>
+<li>Sit-ups: 8–12 × 2</li>
+<li>Rest: 1 min</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Rules</h2>
+<ul>
+<li>Workout after eating (30–60 mins)</li>
+<li>Drink water</li>
+<li>Sleep 8 hours</li>
+<li>Increase reps weekly</li>
+</ul>
+</div>
+
+</div>
+
+<script>
+// TIMER LOGIC
+let timerInterval;
+let remainingTime = 0;
+let isRunning = false;
+const display = document.getElementById('timer');
+
+function startCustomTimer() {
+    const minutes = parseInt(document.getElementById('minutesInput').value);
+    if (isNaN(minutes) || minutes <= 0) return alert("Enter a valid number of minutes.");
+    remainingTime = minutes * 60;
+    displayTime();
+    if (!isRunning) {
+        isRunning = true;
+        timerInterval = setInterval(updateTimer, 1000);
+    }
+}
+
+function updateTimer() {
+    if (remainingTime < 0) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        display.textContent = "00:00";
+        return;
+    }
+    displayTime();
+    remainingTime--;
+}
+
+function displayTime() {
+    const mins = Math.floor(remainingTime / 60);
+    const secs = remainingTime % 60;
+    display.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+}
+
+function pauseTimer() {
+    clearInterval(timerInterval);
+    isRunning = false;
+}
+
+function resetTimer() {
+    clearInterval(timerInterval);
+    isRunning = false;
+    remainingTime = 0;
+    display.textContent = "00:00";
+}
+</script>
+
+</body>
+</html>
